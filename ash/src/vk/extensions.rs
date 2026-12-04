@@ -1537,11 +1537,6 @@ impl StructureType {
     pub const DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_EXT: Self =
         Self::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT;
 }
-#[doc = "Generated from 'VK_KHR_portability_subset'"]
-impl StructureType {
-    pub const PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR: Self = Self(1_000_163_000);
-    pub const PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR: Self = Self(1_000_163_001);
-}
 #[doc = "Generated from 'VK_NV_shading_rate_image'"]
 impl AccessFlags {
     pub const SHADING_RATE_IMAGE_READ_NV: Self = Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR;
@@ -4456,22 +4451,31 @@ impl StructureType {
 }
 #[doc = "Generated from 'VK_NV_cooperative_vector'"]
 impl ComponentTypeKHR {
-    pub const SINT8_PACKED_NV: Self = Self(1_000_491_000);
-    pub const UINT8_PACKED_NV: Self = Self(1_000_491_001);
+    pub const SINT8_PACKED_NV: Self = Self::SINT8_PACKED_EXT;
+    pub const UINT8_PACKED_NV: Self = Self::UINT8_PACKED_EXT;
     pub const FLOAT_E4M3_NV: Self = Self::FLOAT8_E4M3_EXT;
     pub const FLOAT_E5M2_NV: Self = Self::FLOAT8_E5M2_EXT;
 }
 #[doc = "Generated from 'VK_NV_cooperative_vector'"]
+impl CooperativeVectorMatrixLayoutEXT {
+    pub const ROW_MAJOR_NV: Self = Self::ROW_MAJOR;
+    pub const COLUMN_MAJOR_NV: Self = Self::COLUMN_MAJOR;
+    pub const INFERENCING_OPTIMAL_NV: Self = Self::INFERENCING_OPTIMAL;
+    pub const TRAINING_OPTIMAL_NV: Self = Self::TRAINING_OPTIMAL;
+}
+#[doc = "Generated from 'VK_NV_cooperative_vector'"]
 impl PipelineStageFlags2 {
     pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_NV: Self =
-        Self(0b1_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000);
+        Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT;
 }
 #[doc = "Generated from 'VK_NV_cooperative_vector'"]
 impl StructureType {
     pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV: Self = Self(1_000_491_000);
-    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self(1_000_491_001);
-    pub const COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self(1_000_491_002);
-    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV: Self = Self(1_000_491_004);
+    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV: Self =
+        Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
+    pub const COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self::COOPERATIVE_VECTOR_PROPERTIES_EXT;
+    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV: Self =
+        Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
 }
 #[doc = "Generated from 'VK_NV_extended_sparse_address_space'"]
 impl StructureType {
@@ -5745,6 +5749,15 @@ impl StructureType {
     pub const PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM: Self =
         Self(1_000_676_002);
 }
+#[doc = "Generated from 'VK_EXT_external_semaphore_drm_syncobj'"]
+impl ExternalSemaphoreHandleTypeFlags {
+    pub const DRM_SYNCOBJ_EXT: Self = Self(0b1_0000_0000);
+}
+#[doc = "Generated from 'VK_EXT_external_semaphore_drm_syncobj'"]
+impl StructureType {
+    pub const PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT: Self =
+        Self(1_000_677_000);
+}
 #[doc = "Generated from 'VK_EXT_primitive_restart_index'"]
 impl StructureType {
     pub const PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT: Self = Self(1_000_678_000);
@@ -5769,6 +5782,28 @@ impl StructureType {
     pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV: Self =
         Self(1_000_689_000);
 }
+#[doc = "Generated from 'VK_EXT_cooperative_vector'"]
+impl ComponentTypeKHR {
+    pub const SINT8_PACKED_EXT: Self = Self(1_000_491_000);
+    pub const UINT8_PACKED_EXT: Self = Self(1_000_491_001);
+}
+#[doc = "Generated from 'VK_EXT_cooperative_vector'"]
+impl PipelineStageFlags2 {
+    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT: Self =
+        Self(0b1_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000);
+}
+#[doc = "Generated from 'VK_EXT_cooperative_vector'"]
+impl StructureType {
+    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT: Self = Self(1_000_699_000);
+    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT: Self = Self(1_000_491_001);
+    pub const COOPERATIVE_VECTOR_PROPERTIES_EXT: Self = Self(1_000_491_002);
+    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT: Self = Self(1_000_491_004);
+}
+#[doc = "Generated from 'VK_EXT_shader_early_and_late_fragment_tests'"]
+impl StructureType {
+    pub const PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT: Self =
+        Self(1_000_705_000);
+}
 #[doc = "Generated from 'VK_NV_private_data_base_handle'"]
 impl PrivateDataSlotCreateFlags {
     pub const BASE_OBJECT_HANDLE_NV: Self = Self(0b1);
@@ -5788,6 +5823,11 @@ impl StructureType {
     pub const PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE: Self =
         Self(1_000_709_001);
     pub const BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE: Self = Self(1_000_709_002);
+}
+#[doc = "Generated from 'VK_NV_ycbcr_image_mipmaps'"]
+impl StructureType {
+    pub const PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV: Self = Self(1_000_714_000);
+    pub const YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV: Self = Self(1_000_714_001);
 }
 #[doc = "Generated from 'VK_GOOGLE_hdr_smpte_st_209450_metadata'"]
 impl StructureType {
@@ -7508,8 +7548,6 @@ pub const EXT_DESCRIPTOR_INDEXING_SPEC_VERSION: u32 = 2u32;
 pub const EXT_SHADER_VIEWPORT_INDEX_LAYER_EXTENSION_NAME: &CStr =
     c"VK_EXT_shader_viewport_index_layer";
 pub const EXT_SHADER_VIEWPORT_INDEX_LAYER_SPEC_VERSION: u32 = 1u32;
-pub const KHR_PORTABILITY_SUBSET_EXTENSION_NAME: &CStr = c"VK_KHR_portability_subset";
-pub const KHR_PORTABILITY_SUBSET_SPEC_VERSION: u32 = 1u32;
 pub const NV_SHADING_RATE_IMAGE_EXTENSION_NAME: &CStr = c"VK_NV_shading_rate_image";
 pub const NV_SHADING_RATE_IMAGE_SPEC_VERSION: u32 = 3u32;
 #[allow(non_camel_case_types)]
@@ -9809,22 +9847,22 @@ pub const NV_RAY_TRACING_INVOCATION_REORDER_SPEC_VERSION: u32 = 1u32;
 pub const NV_COOPERATIVE_VECTOR_EXTENSION_NAME: &CStr = c"VK_NV_cooperative_vector";
 pub const NV_COOPERATIVE_VECTOR_SPEC_VERSION: u32 = 4u32;
 #[allow(non_camel_case_types)]
-pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV = unsafe extern "system" fn(
-    physical_device: PhysicalDevice,
-    p_property_count: *mut u32,
-    p_properties: *mut CooperativeVectorPropertiesNV<'_>,
-)
-    -> Result;
+pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT =
+    unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_property_count: *mut u32,
+        p_properties: *mut CooperativeVectorPropertiesEXT<'_>,
+    ) -> Result;
 #[allow(non_camel_case_types)]
-pub type PFN_vkConvertCooperativeVectorMatrixNV = unsafe extern "system" fn(
+pub type PFN_vkConvertCooperativeVectorMatrixEXT = unsafe extern "system" fn(
     device: crate::vk::Device,
-    p_info: *const ConvertCooperativeVectorMatrixInfoNV<'_>,
+    p_info: *const ConvertCooperativeVectorMatrixInfoEXT<'_>,
 ) -> Result;
 #[allow(non_camel_case_types)]
-pub type PFN_vkCmdConvertCooperativeVectorMatrixNV = unsafe extern "system" fn(
+pub type PFN_vkCmdConvertCooperativeVectorMatrixEXT = unsafe extern "system" fn(
     command_buffer: CommandBuffer,
     info_count: u32,
-    p_infos: *const ConvertCooperativeVectorMatrixInfoNV<'_>,
+    p_infos: *const ConvertCooperativeVectorMatrixInfoEXT<'_>,
 );
 pub const NV_EXTENDED_SPARSE_ADDRESS_SPACE_EXTENSION_NAME: &CStr =
     c"VK_NV_extended_sparse_address_space";
@@ -10497,6 +10535,9 @@ pub const SEC_THROTTLE_HINT_SPEC_VERSION: u32 = 1u32;
 pub const ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_EXTENSION_NAME: &CStr =
     c"VK_ARM_data_graph_neural_accelerator_statistics";
 pub const ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_SPEC_VERSION: u32 = 1u32;
+pub const EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_EXTENSION_NAME: &CStr =
+    c"VK_EXT_external_semaphore_drm_syncobj";
+pub const EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_SPEC_VERSION: u32 = 1u32;
 pub const EXT_PRIMITIVE_RESTART_INDEX_EXTENSION_NAME: &CStr = c"VK_EXT_primitive_restart_index";
 pub const EXT_PRIMITIVE_RESTART_INDEX_SPEC_VERSION: u32 = 1u32;
 #[allow(non_camel_case_types)]
@@ -10512,6 +10553,11 @@ pub const EXT_IMAGE_TILING_CONTROL_SPEC_VERSION: u32 = 1u32;
 pub const NV_COOPERATIVE_MATRIX_DECODE_VECTOR_EXTENSION_NAME: &CStr =
     c"VK_NV_cooperative_matrix_decode_vector";
 pub const NV_COOPERATIVE_MATRIX_DECODE_VECTOR_SPEC_VERSION: u32 = 1u32;
+pub const EXT_COOPERATIVE_VECTOR_EXTENSION_NAME: &CStr = c"VK_EXT_cooperative_vector";
+pub const EXT_COOPERATIVE_VECTOR_SPEC_VERSION: u32 = 1u32;
+pub const EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION_NAME: &CStr =
+    c"VK_EXT_shader_early_and_late_fragment_tests";
+pub const EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_SPEC_VERSION: u32 = 1u32;
 pub const NV_PRIVATE_DATA_BASE_HANDLE_EXTENSION_NAME: &CStr = c"VK_NV_private_data_base_handle";
 pub const NV_PRIVATE_DATA_BASE_HANDLE_SPEC_VERSION: u32 = 1u32;
 pub const INTEL_DEVICE_INFO_EXTENSION_NAME: &CStr = c"VK_INTEL_device_info";
@@ -10519,6 +10565,8 @@ pub const INTEL_DEVICE_INFO_SPEC_VERSION: u32 = 1u32;
 pub const VALVE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_EXTENSION_NAME: &CStr =
     c"VK_VALVE_buffer_device_address_allocation_alignment";
 pub const VALVE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_SPEC_VERSION: u32 = 1u32;
+pub const NV_YCBCR_IMAGE_MIPMAPS_EXTENSION_NAME: &CStr = c"VK_NV_ycbcr_image_mipmaps";
+pub const NV_YCBCR_IMAGE_MIPMAPS_SPEC_VERSION: u32 = 1u32;
 pub const GOOGLE_HDR_SMPTE_ST_209450_METADATA_EXTENSION_NAME: &CStr =
     c"VK_GOOGLE_hdr_smpte_st_209450_metadata";
 pub const GOOGLE_HDR_SMPTE_ST_209450_METADATA_SPEC_VERSION: u32 = 1u32;

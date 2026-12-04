@@ -340,7 +340,7 @@ dependencies = [
 
 [[package]]
 name = "jay-ash"
-version = "0.25.0+1.4.369"
+version = "0.26.0+1.4.370"
 dependencies = [
  "libloading 0.9.0",
 ]
