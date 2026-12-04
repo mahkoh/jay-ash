@@ -3331,9 +3331,9 @@ impl DepthClampModeEXT {
 }
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 #[repr(transparent)]
-#[doc = "<https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VkCooperativeVectorMatrixLayoutNV.html>"]
-pub struct CooperativeVectorMatrixLayoutNV(pub(crate) i32);
-impl CooperativeVectorMatrixLayoutNV {
+#[doc = "<https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VkCooperativeVectorMatrixLayoutEXT.html>"]
+pub struct CooperativeVectorMatrixLayoutEXT(pub(crate) i32);
+impl CooperativeVectorMatrixLayoutEXT {
     #[inline]
     pub const fn from_raw(x: i32) -> Self {
         Self(x)
@@ -3343,7 +3343,7 @@ impl CooperativeVectorMatrixLayoutNV {
         self.0
     }
 }
-impl CooperativeVectorMatrixLayoutNV {
+impl CooperativeVectorMatrixLayoutEXT {
     pub const ROW_MAJOR: Self = Self(0);
     pub const COLUMN_MAJOR: Self = Self(1);
     pub const INFERENCING_OPTIMAL: Self = Self(2);
