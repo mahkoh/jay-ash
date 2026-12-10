@@ -1,6 +1,6 @@
 [package]
 name = "jay-ash"
-version = "0.26.0+1.4.370"
+version = "0.27.0+1.4.371"
 authors = [
     "Maik Klein <maikklein@googlemail.com>",
     "Benjamin Saunders <ben.e.saunders@gmail.com>",
