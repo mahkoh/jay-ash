@@ -2063,6 +2063,8 @@ impl DriverId {
     pub const MOMOTEN: Self = Self(34);
     #[doc = "Aurora Silicon"]
     pub const AURORA_BOREALIS: Self = Self(35);
+    #[doc = "Mesa open source project"]
+    pub const MESA_DORAJI: Self = Self(36);
 }
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 #[repr(transparent)]
@@ -3529,6 +3531,24 @@ impl ThrottleHintTypeSEC {
 }
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 #[repr(transparent)]
+#[doc = "<https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VkVideoEncodeDownsamplingFilterClassNV.html>"]
+pub struct VideoEncodeDownsamplingFilterClassNV(pub(crate) i32);
+impl VideoEncodeDownsamplingFilterClassNV {
+    #[inline]
+    pub const fn from_raw(x: i32) -> Self {
+        Self(x)
+    }
+    #[inline]
+    pub const fn as_raw(self) -> i32 {
+        self.0
+    }
+}
+impl VideoEncodeDownsamplingFilterClassNV {
+    pub const LOW_PASS: Self = Self(0);
+    pub const POINT_SAMPLED: Self = Self(1);
+}
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[repr(transparent)]
 #[doc = "<https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VkDescriptorMappingSourceEXT.html>"]
 pub struct DescriptorMappingSourceEXT(pub(crate) i32);
 impl DescriptorMappingSourceEXT {
@@ -3908,6 +3928,9 @@ impl fmt::Debug for Result {
                 Some("ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR")
             }
             Self::ERROR_COMPRESSION_EXHAUSTED_EXT => Some("ERROR_COMPRESSION_EXHAUSTED_EXT"),
+            Self::ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV => {
+                Some("ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV")
+            }
             Self::INCOMPATIBLE_SHADER_BINARY_EXT => Some("INCOMPATIBLE_SHADER_BINARY_EXT"),
             Self::PIPELINE_BINARY_MISSING_KHR => Some("PIPELINE_BINARY_MISSING_KHR"),
             Self::ERROR_NOT_ENOUGH_SPACE_KHR => Some("ERROR_NOT_ENOUGH_SPACE_KHR"),
