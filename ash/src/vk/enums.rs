@@ -2065,6 +2065,8 @@ impl DriverId {
     pub const AURORA_BOREALIS: Self = Self(35);
     #[doc = "Mesa open source project"]
     pub const MESA_DORAJI: Self = Self(36);
+    #[doc = "Mesa open source project"]
+    pub const MESA_ETNAVK: Self = Self(37);
 }
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 #[repr(transparent)]
